@@ -1,0 +1,71 @@
+# ============================================================
+# TurtleQuant — Default Configuration
+# ============================================================
+# 所有参数均可在命令行或子配置文件中覆盖
+
+# ----------------------------
+# 回测全局参数
+# ----------------------------
+backtest:
+  initial_capital: 1_000_000      # 初始资金（人民币）
+  commission_rate: 0.003          # 双边总交易成本（手续费 + 滑点），0.3%
+  # 注：commission_rate 在每笔交易时单边扣除 0.15%（买入 + 卖出各扣一次）
+  # 即：实际单笔手续费 = 成交金额 × 0.0015
+
+# ----------------------------
+# 策略参数（海龟 System 1 默认）
+# ----------------------------
+strategy:
+  name: turtle
+  system: 1                       # 1 = System 1 (短期), 2 = System 2 (长期)
+
+  # System 1 参数（短期）
+  s1_entry_period: 20             # 入场信号：20日最高价突破
+  s1_exit_period: 10              # 出场信号：10日最低价跌破
+
+  # System 2 参数（长期）
+  s2_entry_period: 55             # 入场信号：55日最高价突破
+  s2_exit_period: 20              # 出场信号：20日最低价跌破
+
+  # ATR & 仓位管理（两个 System 共用）
+  atr_period: 20                  # ATR 计算周期（N）
+  risk_per_unit: 0.01             # 每 Unit 风险敞口：账户净值的 1%
+  max_units: 4                    # 同一标的最多持有 4 个 Unit
+  add_unit_atr: 0.5               # 每涨 0.5N 可加仓 1 Unit
+  stop_loss_atr: 2.0              # 止损线：入场价 - 2N
+  use_s1_filter: false            # System 1 盈利过滤器（false=每次突破都入场）
+
+# ----------------------------
+# 数据参数
+# ----------------------------
+data:
+  data_dir: data/sample           # 默认数据目录
+  date_column: date               # 日期列名
+  date_format: "%Y-%m-%d"         # 日期格式
+  price_columns:                  # 必须包含的价格列
+    - open
+    - high
+    - low
+    - close
+  volume_column: volume           # 成交量列名（可选）
+  fill_method: ffill              # 缺失值填充方式：forward fill
+
+# ----------------------------
+# 输出参数
+# ----------------------------
+output:
+  output_dir: outputs
+  export_trade_log: true          # 导出交易记录 CSV
+  export_daily_pnl: true          # 导出每日净值 CSV
+  export_metrics: true            # 导出指标汇总 Excel
+  save_charts: true               # 保存图表 PNG
+  chart_format: png               # 图表格式
+  generate_ai_report: false       # 生成 AI 分析报告（需要 ANTHROPIC_API_KEY）
+
+# ----------------------------
+# AI 报告参数（需设置环境变量 ANTHROPIC_API_KEY）
+# ----------------------------
+ai:
+  model: claude-sonnet-4-6        # 使用的 Claude 模型
+  max_tokens: 2048
+  language: chinese               # 报告语言：chinese / english

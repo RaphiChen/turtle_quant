@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# 数据文件（raw/processed 不提交，sample 提交）
+data/raw/
+data/processed/
+
+# 输出文件
+outputs/reports/
+outputs/charts/
+outputs/exports/
+
+# 环境变量（包含 API Key）
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp

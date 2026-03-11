@@ -1,0 +1,35 @@
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Configuration management
+pydantic>=2.0.0
+pyyaml>=6.0
+
+# Visualization
+matplotlib>=3.7.0
+plotly>=5.15.0
+
+# Excel export
+openpyxl>=3.1.0
+
+# CLI
+click>=8.1.0
+
+# AI reports (Claude API)
+anthropic>=0.34.0
+
+# Jupyter support
+jupyter>=1.0.0
+ipykernel>=6.25.0
+
+# Dashboard (Phase 6)
+streamlit>=1.28.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: market data APIs (uncomment when needed)
+# akshare>=1.12.0
+# yfinance>=0.2.28
